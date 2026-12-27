@@ -19,10 +19,22 @@ jobs:
           tar -czf dist/app.tar.gz scripts/healthcheck.sh
           ls -l dist
 
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-package
+          path: dist/app.tar.gz
+
   verify:
     needs: build
     runs-on: ubuntu-latest
 
     steps:
+      - name: Download package
+        uses: actions/download-artifact@v5
+        with:
+          name: app-package
+          path: dist
+
       - name: Verify package
         run: tar -tzf dist/app.tar.gz
