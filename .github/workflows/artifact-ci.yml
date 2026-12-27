@@ -1,0 +1,28 @@
+name: Artifact CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build package
+        run: |
+          mkdir -p dist
+          tar -czf dist/app.tar.gz scripts/healthcheck.sh
+          ls -l dist
+
+  verify:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify package
+        run: tar -tzf dist/app.tar.gz
